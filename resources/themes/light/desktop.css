@@ -1,0 +1,607 @@
+/* Stellar Desktop base stylesheet (dark).
+ * Colour tokens are supplied at runtime by desktop::Theme.
+ */
+
+* {
+    font-family: "Noto Sans";
+    font-size: 11pt;
+}
+
+window {
+    background-color: @window_bg;
+    color: @text;
+}
+
+.panel-window {
+    background-color: @panel_bg;
+    border-bottom: 1px solid @border;
+    color: @text;
+}
+
+.dock-window {
+    background-color: transparent;
+}
+
+.dock-base {
+    background-image: linear-gradient(to bottom, transparent 45%, @dock_bg 100%);
+    border-radius: 29px 29px 0 0;
+}
+
+.dock-surface {
+    background-color: @dock_bg;
+    border: 1px solid alpha(@border, 0.55);
+    border-radius: 29px 29px 16px 16px;
+}
+.dock-side { border-radius: 16px; }
+.dock-side-panel { border-radius: 0; }
+.launcher-window,
+.popup-window,
+.settings-window,
+.notification-card {
+    background-color: @surface_bg;
+    border: 1px solid @border;
+    color: @text;
+}
+
+.launcher-window {
+    border-radius: 18px;
+}
+
+.popup-window {
+    border-radius: 12px;
+}
+
+.notification-card {
+    border-radius: 12px;
+}
+
+.panel-text {
+    color: @text;
+    font-size: 12pt;
+}
+
+.panel-date {
+    color: @text_secondary;
+    font-size: 12pt;
+}
+
+.panel-separator {
+    background-color: @border;
+    min-width: 1px;
+    min-height: 20px;
+}
+
+button {
+    background-image: none;
+    background-color: @card_bg;
+    color: @text;
+    border: 1px solid @border;
+    border-radius: 8px;
+    padding: 6px 12px;
+    box-shadow: none;
+}
+
+button:hover {
+    background-color: @selection;
+}
+
+button:active,
+button:checked {
+    background-color: alpha(@selection, 0.85);
+}
+
+button:disabled {
+    color: @disabled;
+    border-color: alpha(@border, 0.6);
+}
+
+button.flat,
+button.flat-button {
+    background: none;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+button.flat-button {
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    color: @icon;
+}
+
+button.flat {
+    padding: 6px 8px;
+    color: @accent;
+}
+
+button.flat.flat-button {
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    color: @icon;
+}
+
+button.flat:hover {
+    background-color: alpha(@selection, 0.55);
+    border-radius: 8px;
+}
+
+button.flat-button:hover {
+    background-color: alpha(@selection, 0.65);
+    border-radius: 8px;
+}
+
+button.flat-button:active,
+button.flat-button:checked {
+    background-color: @selection;
+    border-radius: 8px;
+}
+
+button.flat-button:disabled {
+    color: @disabled;
+}
+
+button.dock-item {
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+button.dock-item:hover {
+    background-color: alpha(@selection, 0.55);
+    border-radius: 12px;
+}
+
+button.dock-item:active {
+    background-color: alpha(@selection, 0.85);
+}
+
+.dock-indicator {
+    background-color: @icon;
+    border-radius: 2px;
+}
+
+.dock-indicator.active {
+    background-color: @text;
+}
+
+.dock-separator {
+    background-color: @border;
+    min-width: 1px;
+}
+
+window.stellar-menu-window {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+menu {
+    background-color: @menu_bg;
+    border: 1px solid @border;
+    border-radius: 10px;
+    padding: 6px;
+    color: @text;
+}
+
+menuitem {
+    padding: 6px 12px;
+    border-radius: 6px;
+    min-height: 22px;
+}
+
+menuitem:hover {
+    background-color: @selection;
+}
+
+menuitem:disabled {
+    color: @disabled;
+}
+
+separator {
+    background-color: @border;
+    min-height: 1px;
+}
+
+entry {
+    background-color: @field_bg;
+    color: @text;
+    border: 1px solid @border;
+    border-radius: 8px;
+    padding: 6px 10px;
+    caret-color: @text;
+}
+
+entry:focus {
+    border-color: @accent;
+}
+
+entry selection {
+    background-color: @selection;
+    color: @text;
+}
+
+switch {
+    background-color: @field_bg;
+    border: 1px solid @border;
+    border-radius: 12px;
+}
+
+switch:checked {
+    background-color: @accent;
+    border-color: @accent;
+}
+
+switch slider {
+    background-color: @text;
+    border-radius: 10px;
+    min-width: 20px;
+    min-height: 20px;
+}
+
+scale trough {
+    background-color: @field_bg;
+    border-radius: 4px;
+    min-height: 6px;
+}
+
+scale highlight {
+    background-color: @accent;
+    border-radius: 4px;
+}
+
+scale slider {
+    background-color: @text;
+    border-radius: 9px;
+    min-width: 18px;
+    min-height: 18px;
+}
+
+check, radio {
+    color: @icon;
+}
+
+check:checked, radio:checked {
+    color: @accent;
+}
+
+combobox button {
+    background-color: @field_bg;
+    border: 1px solid @border;
+    border-radius: 8px;
+    padding: 4px 8px;
+    color: @text;
+}
+
+combobox button:hover {
+    background-color: @selection;
+}
+
+popover.background {
+    background-color: transparent;
+}
+
+popover > contents {
+    background-color: @surface_bg;
+    border: 1px solid @border;
+    border-radius: 12px;
+    padding: 0;
+    color: @text;
+}
+
+.calendar-header {
+    color: @text;
+    font-size: 13pt;
+}
+
+.calendar-weekday {
+    color: @text_secondary;
+    font-size: 10pt;
+    padding: 2px 0;
+}
+
+.calendar-day {
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: @text;
+    padding: 2px;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 6px;
+}
+
+.calendar-day:hover {
+    background-color: @selection;
+}
+
+.calendar-day.other-month {
+    color: @disabled;
+}
+
+.calendar-day.today {
+    background-color: @accent;
+    color: @window_bg;
+}
+
+.calendar-day.selected {
+    border: 1px solid @accent;
+}
+
+.popup-title {
+    color: @text;
+    font-size: 13pt;
+}
+
+.popup-section {
+    color: @text_secondary;
+    font-size: 10pt;
+}
+
+.popup-row {
+    padding: 6px;
+    border-radius: 6px;
+    color: @text;
+}
+
+.popup-row:hover {
+    background-color: @selection;
+}
+
+.popup-row.selected {
+    background-color: @selection;
+}
+
+.popup-icon {
+    color: @icon;
+}
+
+.warning-text {
+    color: @warning;
+    font-size: 10pt;
+}
+
+.launcher-search entry {
+    background-color: @field_bg;
+    border-radius: 10px;
+    font-size: 12pt;
+}
+
+.launcher-category {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: @text_secondary;
+}
+
+.launcher-category:hover {
+    background-color: alpha(@selection, 0.6);
+    color: @text;
+}
+
+.launcher-category:checked {
+    background-color: @selection;
+    color: @text;
+}
+
+.launcher-app {
+    background: none;
+    border: none;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 6px;
+    color: @text;
+}
+
+.launcher-app:hover {
+    background-color: alpha(@selection, 0.6);
+}
+
+.launcher-app:focus {
+    background-color: @selection;
+}
+
+.launcher-app-name {
+    color: @text;
+    font-size: 10pt;
+}
+
+.app-grid-label {
+    color: @text_secondary;
+    font-size: 11pt;
+}
+
+.settings-sidebar {
+    background-color: @sidebar_bg;
+    border-right: 1px solid @border;
+}
+
+box.settings-sidebar scrolledwindow,
+box.settings-sidebar viewport,
+box.settings-sidebar list {
+    background-color: @sidebar_bg;
+    background-image: none;
+    color: @text;
+}
+
+.settings-sidebar row {
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: @text_secondary;
+}
+
+.settings-sidebar row:hover {
+    background-color: alpha(@selection, 0.55);
+}
+
+.settings-sidebar row:selected {
+    background-color: @selection;
+    color: @text;
+}
+
+.settings-page {
+    background-color: @window_bg;
+}
+
+.settings-title {
+    color: @text;
+    font-size: 14pt;
+}
+
+.settings-subtitle {
+    color: @text_secondary;
+    font-size: 10pt;
+}
+
+.settings-section-title {
+    color: @text;
+    font-size: 13pt;
+}
+
+.settings-card {
+    background-color: @card_bg;
+    border: 1px solid @border;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.settings-row-label {
+    color: @text;
+}
+
+.settings-row-description {
+    color: @text_secondary;
+    font-size: 10pt;
+}
+
+.dim-label {
+    color: @text_secondary;
+    font-size: 10pt;
+}
+
+button.danger-button,
+.danger-button {
+    background-color: alpha(@danger, 0.18);
+    border: 1px solid @danger;
+    border-radius: 8px;
+    color: @text;
+    padding: 5px 12px;
+}
+
+button.danger-button:hover,
+.danger-button:hover {
+    background-color: alpha(@danger, 0.30);
+}
+
+.countdown-label {
+    color: @text_secondary;
+    font-size: 10pt;
+    font-weight: 600;
+}
+
+button.accent-button,
+.accent-button {
+    background-color: @accent;
+    border: 1px solid @accent;
+    border-radius: 8px;
+    color: @window_bg;
+    padding: 5px 14px;
+}
+
+button.accent-button:hover,
+.accent-button:hover {
+    background-color: @text;
+}
+
+button.secondary-button,
+.secondary-button {
+    background-color: @field_bg;
+    border: 1px solid @border;
+    border-radius: 8px;
+    color: @text;
+    padding: 5px 12px;
+}
+
+button.secondary-button:hover,
+.secondary-button:hover {
+    background-color: @selection;
+}
+
+.notification-title {
+    color: @text;
+    font-size: 12pt;
+}
+
+.notification-body {
+    color: @text_secondary;
+    font-size: 10pt;
+}
+
+.notification-app {
+    color: @text_secondary;
+    font-size: 9pt;
+}
+
+.notification-badge {
+    background-color: @accent;
+    color: @window_bg;
+    border-radius: 8px;
+    font-size: 9pt;
+    padding: 0 5px;
+}
+
+.history-row {
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.history-row:hover {
+    background-color: alpha(@selection, 0.5);
+}
+
+.section-separator {
+    background-color: @border;
+    min-height: 1px;
+}
+
+.dock-trash-full {
+    color: @accent;
+}
+
+.monitor-preview {
+    background-color: @field_bg;
+    border: 1px solid @border;
+    border-radius: 6px;
+}
+
+.desktop-window {
+    background-color: @window_bg;
+}
+
+.desktop-icon-view {
+    background-color: transparent;
+    background: transparent;
+    color: @text;
+}
+
+.desktop-icon-view:selected,
+.desktop-icon-view:selected:focus {
+    background-color: alpha(@selection, 0.65);
+    border-radius: 8px;
+}
+
+.desktop-icon-view cell {
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.desktop-icon-view cell:selected {
+    background-color: alpha(@selection, 0.65);
+}

@@ -1,0 +1,14 @@
+#!/bin/sh
+# The schema file is removed by dpkg; recompiling the cache avoids leaving a
+# reference to a schema that no longer exists.
+set -e
+
+if command -v glib-compile-schemas >/dev/null 2>&1; then
+    glib-compile-schemas /usr/share/glib-2.0/schemas >/dev/null 2>&1 || true
+fi
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+fi
+
+exit 0

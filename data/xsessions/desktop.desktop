@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Stellar Desktop
+Name[es]=Stellar Desktop
+Comment=Entorno de escritorio X11 ligero y nativo
+Comment[es]=Entorno de escritorio X11 ligero y nativo
+Exec=stellar-session-wrapper
+TryExec=stellar-session-wrapper
+Icon=computer
+DesktopNames=Stellar
+Terminal=false

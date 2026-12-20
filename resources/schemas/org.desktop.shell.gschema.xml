@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="stellar-desktop">
+
+  <schema id="org.desktop.shell" path="/org/desktop/shell/">
+
+    <!-- General -->
+    <key name="language" type="s">
+      <default>''</default>
+      <summary>Locale applied to the session at the next login (empty keeps the system locale)</summary>
+    </key>
+
+    <!-- Appearance -->
+    <key name="theme" type="s">
+      <choices>
+        <choice value="dark"/>
+        <choice value="light"/>
+      </choices>
+      <default>'dark'</default>
+      <summary>Desktop theme variant</summary>
+    </key>
+    <key name="accent-color" type="s">
+      <default>'#C0C4E5'</default>
+      <summary>Accent colour used by desktop-owned surfaces</summary>
+    </key>
+    <key name="font-family" type="s">
+      <default>'Noto Sans'</default>
+      <summary>Interface font family</summary>
+    </key>
+    <key name="font-size" type="i">
+      <range min="7" max="28"/>
+      <default>11</default>
+      <summary>Interface font size in points</summary>
+    </key>
+    <key name="animations" type="b">
+      <default>true</default>
+      <summary>Enable desktop animations</summary>
+    </key>
+    <key name="transparency" type="b">
+      <default>true</default>
+      <summary>Use translucent surfaces when a compositor is available</summary>
+    </key>
+    <key name="panel-opacity" type="d">
+      <range min="0.30" max="1.0"/>
+      <default>0.80</default>
+      <summary>Opacity of the top panel background</summary>
+    </key>
+    <key name="icon-theme" type="s">
+      <default>'Serene'</default>
+      <summary>Desktop icon theme (empty inherits the system theme)</summary>
+    </key>
+
+    <!-- Wallpaper -->
+    <key name="wallpaper-path" type="s">
+      <default>''</default>
+      <summary>Wallpaper file; empty selects the bundled default</summary>
+    </key>
+    <key name="wallpaper-mode" type="s">
+      <choices>
+        <choice value="zoom"/>
+        <choice value="fit"/>
+        <choice value="center"/>
+        <choice value="tile"/>
+        <choice value="solid"/>
+      </choices>
+      <default>'zoom'</default>
+      <summary>Wallpaper scaling mode</summary>
+    </key>
+    <key name="wallpaper-color" type="s">
+      <default>'#292B40'</default>
+      <summary>Solid wallpaper colour</summary>
+    </key>
+    <key name="wallpaper-per-monitor" type="a{ss}">
+      <default>{}</default>
+      <summary>Per-monitor wallpaper overrides encoded as monitor connector:path</summary>
+    </key>
+
+    <!-- Desktop surface and optional icons -->
+    <key name="desktop-show-icons" type="b">
+      <default>false</default>
+      <summary>Show file icons on the desktop</summary>
+    </key>
+    <key name="desktop-show-special" type="b">
+      <default>true</default>
+      <summary>Show the computer, home and trash icons</summary>
+    </key>
+    <key name="desktop-icon-size" type="i">
+      <range min="32" max="96"/>
+      <default>48</default>
+      <summary>Desktop icon size</summary>
+    </key>
+    <key name="desktop-grid-spacing" type="i">
+      <range min="4" max="64"/>
+      <default>16</default>
+      <summary>Spacing between desktop icons</summary>
+    </key>
+    <key name="desktop-sort" type="s">
+      <choices>
+        <choice value="name"/>
+        <choice value="modified"/>
+        <choice value="type"/>
+      </choices>
+      <default>'name'</default>
+      <summary>Desktop icon ordering</summary>
+    </key>
+    <key name="desktop-click-policy" type="s">
+      <choices>
+        <choice value="single"/>
+        <choice value="double"/>
+      </choices>
+      <default>'double'</default>
+      <summary>Desktop icon activation policy</summary>
+    </key>
+    <key name="desktop-positions" type="a{ss}">
+      <default>{}</default>
+      <summary>Persisted desktop icon positions encoded as key:column,row</summary>
+    </key>
+
+    <!-- Panel -->
+    <key name="panel-height" type="i">
+      <range min="32" max="96"/>
+      <default>32</default>
+      <summary>Panel height in logical pixels</summary>
+    </key>
+    <key name="panel-show-logo" type="b">
+      <default>true</default>
+      <summary>Show the panel logo button</summary>
+    </key>
+    <key name="panel-show-clock" type="b">
+      <default>true</default>
+      <summary>Show the clock</summary>
+    </key>
+    <key name="panel-show-date" type="b">
+      <default>true</default>
+      <summary>Show the date</summary>
+    </key>
+    <key name="panel-show-indicators" type="b">
+      <default>true</default>
+      <summary>Show network, volume, battery and power indicators</summary>
+    </key>
+    <key name="panel-monitor" type="i">
+      <range min="-1" max="15"/>
+      <default>-1</default>
+      <summary>Monitor index for the panel (-1 selects the primary monitor)</summary>
+    </key>
+    <key name="panel-logo-path" type="s">
+      <default>''</default>
+      <summary>Custom logo file; empty selects the bundled symbol</summary>
+    </key>
+
+    <!-- Dock -->
+    <key name="dock-position" type="s">
+      <choices><choice value="bottom"/><choice value="left"/><choice value="right"/></choices>
+      <default>'bottom'</default>
+      <summary>Dock screen edge</summary>
+    </key>
+    <key name="dock-side-style" type="s">
+      <choices><choice value="floating"/><choice value="panel"/></choices>
+      <default>'floating'</default>
+      <summary>Side dock style</summary>
+    </key>
+    <key name="dock-side-alignment" type="s">
+      <choices><choice value="top"/><choice value="bottom"/></choices>
+      <default>'top'</default>
+      <summary>Icon alignment in a full-height side dock</summary>
+    </key>
+    <key name="dock-height" type="i">
+      <range min="48" max="128"/>
+      <default>72</default>
+      <summary>Dock height in logical pixels</summary>
+    </key>
+    <key name="dock-width" type="i">
+      <range min="120" max="2000"/>
+      <default>432</default>
+      <summary>Dock width in logical pixels</summary>
+    </key>
+    <key name="dock-icon-size" type="i">
+      <range min="16" max="64"/>
+      <default>32</default>
+      <summary>Dock icon size</summary>
+    </key>
+    <key name="dock-opacity" type="d">
+      <range min="0.30" max="1.0"/>
+      <default>0.85</default>
+      <summary>Dock background opacity</summary>
+    </key>
+    <key name="dock-autohide" type="b">
+      <default>false</default>
+      <summary>Hide the dock until the pointer reaches the bottom edge</summary>
+    </key>
+    <key name="dock-intelligent-hide" type="b">
+      <default>false</default>
+      <summary>Hide the dock when a window covers its area</summary>
+    </key>
+    <key name="dock-show-running" type="b">
+      <default>true</default>
+      <summary>Show running applications in the dock</summary>
+    </key>
+    <key name="dock-show-indicators" type="b">
+      <default>true</default>
+      <summary>Show running/active window indicators</summary>
+    </key>
+    <key name="dock-pinned" type="as">
+      <default>['launcher', 'files', 'settings', 'appearance']</default>
+      <summary>Ordered dock entries preceding the trash separator</summary>
+    </key>
+
+    <!-- Application menu -->
+    <key name="launcher-favorites" type="as">
+      <default>[]</default>
+      <summary>Desktop file identifiers marked as application favourites</summary>
+    </key>
+    <key name="launcher-last-category" type="s">
+      <default>'all'</default>
+      <summary>Last selected application menu category</summary>
+    </key>
+
+    <!-- Window manager -->
+    <key name="wm-selected" type="s">
+      <choices>
+        <choice value="xfwm4"/>
+        <choice value="muffin"/>
+      </choices>
+      <default>'xfwm4'</default>
+      <summary>Window manager to use on the next session start</summary>
+    </key>
+    <key name="wm-active" type="s">
+      <default>''</default>
+      <summary>Window manager actually managing the current session</summary>
+    </key>
+    <key name="wm-muffin-compatibility" type="s">
+      <choices>
+        <choice value="unverified"/>
+        <choice value="compatible"/>
+        <choice value="incompatible"/>
+      </choices>
+      <default>'unverified'</default>
+      <summary>Result of the last independent Muffin startup probe</summary>
+    </key>
+    <key name="xfwm4-theme" type="s">
+      <default>''</default>
+      <summary>Xfwm4 decoration theme (empty keeps the current value)</summary>
+    </key>
+    <key name="xfwm4-title-font" type="s">
+      <default>''</default>
+      <summary>Xfwm4 title font (empty keeps the current value)</summary>
+    </key>
+    <key name="xfwm4-button-layout" type="s">
+      <default>''</default>
+      <summary>Xfwm4 title button layout (empty keeps the current value)</summary>
+    </key>
+    <key name="xfwm4-click-to-focus" type="b">
+      <default>true</default>
+      <summary>Focus windows on click</summary>
+    </key>
+    <key name="xfwm4-compositing" type="b">
+      <default>true</default>
+      <summary>Enable the Xfwm4 compositor</summary>
+    </key>
+    <key name="xfwm4-shadows" type="b">
+      <default>true</default>
+      <summary>Enable window shadows in the Xfwm4 compositor</summary>
+    </key>
+    <key name="muffin-button-layout" type="s">
+      <default>''</default>
+      <summary>Muffin title button layout (empty keeps the current value)</summary>
+    </key>
+    <key name="muffin-titlebar-font" type="s">
+      <default>''</default>
+      <summary>Muffin titlebar font (empty keeps the current value)</summary>
+    </key>
+
+    <!-- Notifications -->
+    <key name="notifications-enabled" type="b">
+      <default>true</default>
+      <summary>Show notification bubbles</summary>
+    </key>
+    <key name="notifications-dnd" type="b">
+      <default>false</default>
+      <summary>Do not disturb mode</summary>
+    </key>
+    <key name="notifications-duration" type="i">
+      <range min="1000" max="60000"/>
+      <default>5000</default>
+      <summary>Default notification timeout in milliseconds</summary>
+    </key>
+    <key name="notifications-history-size" type="i">
+      <range min="10" max="1000"/>
+      <default>100</default>
+      <summary>Maximum number of notifications kept in session history</summary>
+    </key>
+    <key name="notifications-per-app" type="a{ss}">
+      <default>{}</default>
+      <summary>Per-application notification preference: enabled, disabled or silent</summary>
+    </key>
+
+    <!-- Clock and date -->
+    <key name="clock-format" type="s">
+      <default>'%H:%M'</default>
+      <summary>Clock format string</summary>
+    </key>
+    <key name="clock-date-format" type="s">
+      <default>'%a, %d %b'</default>
+      <summary>Date format string</summary>
+    </key>
+    <key name="clock-use-24h" type="b">
+      <default>true</default>
+      <summary>Use 24 hour time</summary>
+    </key>
+
+    <!-- Session -->
+    <key name="session-autostart" type="b">
+      <default>true</default>
+      <summary>Run XDG autostart applications</summary>
+    </key>
+    <key name="session-lock-command" type="s">
+      <default>''</default>
+      <summary>Optional X11 screen locker command (empty auto-detects xscreensaver)</summary>
+    </key>
+
+    <!-- Input -->
+    <key name="input-keyboard-layout" type="s">
+      <default>''</default>
+      <summary>XKB layout (empty keeps the X server layout)</summary>
+    </key>
+    <key name="input-keyboard-variant" type="s">
+      <default>''</default>
+      <summary>XKB variant (empty keeps the X server variant)</summary>
+    </key>
+    <key name="input-repeat-delay" type="i">
+      <range min="100" max="2000"/>
+      <default>500</default>
+      <summary>Keyboard repeat delay in milliseconds</summary>
+    </key>
+    <key name="input-repeat-interval" type="i">
+      <range min="10" max="200"/>
+      <default>30</default>
+      <summary>Keyboard repeat interval in milliseconds</summary>
+    </key>
+    <key name="input-pointer-acceleration" type="d">
+      <range min="-1.0" max="1.0"/>
+      <default>0.0</default>
+      <summary>Pointer acceleration multiplier</summary>
+    </key>
+    <key name="input-double-click-time" type="i">
+      <range min="100" max="2000"/>
+      <default>400</default>
+      <summary>Double click time in milliseconds</summary>
+    </key>
+
+    <key name="default-terminal" type="s">
+      <default>''</default>
+      <summary>Desktop file identifier for the preferred terminal emulator</summary>
+    </key>
+
+    <!-- Date and time -->
+    <key name="datetime-timezone" type="s">
+      <default>''</default>
+      <summary>Configured system time zone (empty means system default)</summary>
+    </key>
+    <key name="datetime-ntp" type="b">
+      <default>true</default>
+      <summary>Automatic network time synchronisation</summary>
+    </key>
+
+  </schema>
+</schemalist>

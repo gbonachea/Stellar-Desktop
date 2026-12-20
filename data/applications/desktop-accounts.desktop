@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cuentas de usuario
+Comment=Administrar las cuentas locales de Stellar Desktop
+Exec=stellar-accounts
+TryExec=stellar-accounts
+Icon=system-users
+Terminal=false
+Categories=Settings;System;

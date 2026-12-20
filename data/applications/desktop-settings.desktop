@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Centro de configuración
+Name[es]=Centro de configuración
+Comment=Configurar Stellar Desktop
+Comment[es]=Configurar Stellar Desktop
+Exec=stellar-settings
+TryExec=stellar-settings
+Icon=preferences-system
+Terminal=false
+DBusActivatable=true
+StartupNotify=true
+Categories=Settings;DesktopSettings;
+Keywords=configuración;ajustes;escritorio;tema;panel;dock;red;sonido;
+Keywords[es]=configuración;ajustes;escritorio;tema;panel;dock;red;sonido;

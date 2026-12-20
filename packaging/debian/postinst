@@ -1,0 +1,28 @@
+#!/bin/sh
+# Recompiles the GLib settings schemas so the desktop can start right after
+# installation. Debian triggers normally handle this, but doing it here keeps
+# the package correct on minimal systems without glib triggers.
+set -e
+
+# Remove legacy Stellar launchers left by a parallel manual installation.
+if [ "$1" = configure ]; then
+    for directory in /usr/share/xsessions /usr/local/share/xsessions; do
+        for wm in xfwm4 muffin; do
+            entry="$directory/stellar-$wm.desktop"
+            if [ -f "$entry" ] &&
+               grep -Fxq "Exec=desktop-session-wrapper --wm=$wm" "$entry"; then
+                rm -- "$entry"
+            fi
+        done
+    done
+fi
+
+if command -v glib-compile-schemas >/dev/null 2>&1; then
+    glib-compile-schemas /usr/share/glib-2.0/schemas >/dev/null 2>&1 || true
+fi
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+fi
+
+exit 0
