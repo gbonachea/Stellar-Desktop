@@ -1,0 +1,19 @@
+#!/bin/sh
+# Stellar Desktop X11 session launcher.
+# Exports the desktop identity required by the XDG session specification and
+# then executes the C++ session supervisor. It never launches XFCE Session,
+# Cinnamon Session, Openbox, Picom or any other window manager.
+
+set -eu
+
+SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+export XDG_CURRENT_DESKTOP=Stellar
+export XDG_SESSION_DESKTOP=stellar
+export DESKTOP_SESSION=stellar
+export XDG_SESSION_TYPE=x11
+export GDK_BACKEND=x11
+
+export STELLAR_SESSION_WM=xfwm4
+
+exec "$SELF_DIR/stellar-session" "$@"
